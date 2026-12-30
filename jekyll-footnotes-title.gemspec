@@ -1,19 +1,21 @@
 # frozen_string_literal: true
 
-require_relative "lib/jekyll/footnotes/title/version"
+require_relative "lib/jekyll-footnotes-title/version"
 
 Gem::Specification.new do |spec|
   spec.name = "jekyll-footnotes-title"
-  spec.version = Jekyll::Footnotes::Title::VERSION
+  spec.version = JekyllFootnotesTitle::VERSION
   spec.authors = ["방성범 (Bang Seongbeom)"]
   spec.email = ["bangseongbeom@gmail.com"]
 
-  spec.summary = "TODO: Write a short summary, because RubyGems requires one."
-  spec.description = "TODO: Write a longer description or delete this line."
+  spec.summary = "A Jekyll plugin that adds a heading to the footnotes section."
+  spec.description = <<~DESCRIPTION
+    Inserts an <h2> heading into the footnotes section of pages and documents.
+  DESCRIPTION
   spec.homepage = "https://github.com/bangseongbeom/jekyll-footnotes-title"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.2.0"
-  spec.metadata["allowed_push_host"] = "TODO: Set to your gem server 'https://example.com'"
+  spec.metadata["allowed_push_host"] = "https://rubygems.org"
   spec.metadata["homepage_uri"] = spec.homepage
   spec.metadata["source_code_uri"] = "https://github.com/bangseongbeom/jekyll-footnotes-title"
   spec.metadata["changelog_uri"] = "https://github.com/bangseongbeom/jekyll-footnotes-title/blob/main/CHANGELOG.md"
@@ -22,7 +24,7 @@ Gem::Specification.new do |spec|
   # This helps protect your gem from supply chain attacks by ensuring
   # no one can publish a new version without multi-factor authentication.
   # See: https://guides.rubygems.org/mfa-requirement-opt-in/
-  # spec.metadata["rubygems_mfa_required"] = "true"
+  spec.metadata["rubygems_mfa_required"] = "true"
 
   # Specify which files should be added to the gem when it is released.
   # The `git ls-files -z` loads the files in the RubyGem that have been added into git.
@@ -37,8 +39,7 @@ Gem::Specification.new do |spec|
   spec.executables = spec.files.grep(%r{\Aexe/}) { |f| File.basename(f) }
   spec.require_paths = ["lib"]
 
-  # Uncomment to register a new dependency of your gem
-  # spec.add_dependency "example-gem", ">= 1.0"
+  spec.add_dependency "jekyll", ">= 4.0", "< 5.0"
 
   # For more information and examples about making a new gem, check out our
   # guide at: https://guides.rubygems.org/make-your-own-gem/

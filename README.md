@@ -1,28 +1,56 @@
-# Jekyll::Footnotes::Title
+# Jekyll Footnotes Title plugin
 
-TODO: Delete this and the text below, and describe your gem
+[![Ruby](https://github.com/bangseongbeom/jekyll-footnotes-title/actions/workflows/main.yml/badge.svg)](https://github.com/bangseongbeom/jekyll-footnotes-title/actions/workflows/main.yml)
+[![Ruby Code Style](https://img.shields.io/badge/code_style-standard-brightgreen.svg)](https://github.com/standardrb/standard)
+[![Gem Version](https://badge.fury.io/rb/jekyll-footnotes-title.svg)](https://badge.fury.io/rb/jekyll-footnotes-title)
 
-Welcome to your new gem! In this directory, you'll find the files you need to be able to package up your Ruby library into a gem. Put your Ruby code in the file `lib/jekyll/footnotes/title`. To experiment with that code, run `bin/console` for an interactive prompt.
+A Jekyll plugin that adds a heading to the footnotes section.
+
+Inserts an `<h2>` heading into the footnotes section of pages and documents.
 
 ## Installation
 
-TODO: Replace `UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG` with your gem name right after releasing it to RubyGems.org. Please do not do it earlier due to security reasons. Alternatively, replace this section with instructions to install your gem from git if you don't plan to release to RubyGems.org.
+Add the gem to your site's `Gemfile`:
 
-Install the gem and add to the application's Gemfile by executing:
-
-```bash
-bundle add UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG
+```ruby
+group :jekyll_plugins do
+  gem "jekyll-footnotes-title"
+end
 ```
 
-If bundler is not being used to manage dependencies, install the gem by executing:
+Then add it to the plugins in your site's `_config.yml`:
 
-```bash
-gem install UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG
+```yaml
+plugins:
+  - jekyll-footnotes-title
 ```
 
 ## Usage
 
-TODO: Write usage instructions here
+When a page, post or collection document contains footnotes:
+
+```md
+Some text.[^1]
+
+[^1]: A footnote.
+```
+
+The plugin inserts a heading at the top of the footnotes section after Markdown conversion:
+
+```html
+<div class="footnotes" role="doc-endnotes">
+  <h2 id="footnotes">Footnotes</h2>
+  <ol>
+    ...
+  </ol>
+</div>
+```
+
+By default, the heading text is `Footnotes`. To customize it, set `footnotes_title` in your site's `_config.yml`:
+
+```yaml
+footnotes_title: Notes
+```
 
 ## Development
 
@@ -40,4 +68,4 @@ The gem is available as open source under the terms of the [MIT License](https:/
 
 ## Code of Conduct
 
-Everyone interacting in the Jekyll::Footnotes::Title project's codebases, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/bangseongbeom/jekyll-footnotes-title/blob/main/CODE_OF_CONDUCT.md).
+Everyone interacting in the Jekyll Footnotes Title plugin's codebases, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/bangseongbeom/jekyll-footnotes-title/blob/main/CODE_OF_CONDUCT.md).
